@@ -89,7 +89,7 @@ def stage(root, kaze, electron):
         ("../Website/icon-512.png", "usr/share/icons/hicolor/512x512/apps/kaze-linux.png", 0o644),
         ("apparmor", "etc/apparmor.d/kaze-linux", 0o644),
         ("postinst", "DEBIAN/postinst", 0o755),
-        ("postrm", "DEBIAN/postrm", 0o755),
+        ("prerm", "DEBIAN/prerm", 0o755),
     ]:
         dest = root / target
         dest.parent.mkdir(parents=True, exist_ok=True)
@@ -105,6 +105,11 @@ Depends: libasound2t64, libatk-bridge2.0-0t64, libatspi2.0-0t64, libc6, libcairo
 Description: Experimental local Linux launcher for Kaze {KAZE}
  Uses the upstream Kaze application archive with Electron {ELECTRON}.
 """)
+    # Package directories must be traversable even with a private build umask.
+    for path in [root, *root.rglob("*")]:
+        if path.is_dir():
+            path.chmod(0o755)
+    (root / "DEBIAN/control").chmod(0o644)
 
 
 def main():
