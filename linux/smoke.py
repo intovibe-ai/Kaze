@@ -31,7 +31,9 @@ class Probe(BaseHTTPRequestHandler):
           <script>
           const prior = localStorage.getItem('probe');
           localStorage.setItem('probe', 'ok');
-          requestAnimationFrame(() => fetch(prior === 'ok' ? '/again' : '/first'));
+          // Onboarding can cover the new tab and suspend animation frames.
+          if (document.querySelector('p').textContent === 'Kaze on Ubuntu')
+              fetch(prior === 'ok' ? '/again' : '/first');
           </script>""")
 
 
@@ -48,7 +50,8 @@ def launch(home, url, goal):
                 break
         else:
             raise TimeoutError("No JavaScript confirmation from the page")
-        assert (home / ".config/kaze-linux").is_dir()
+        if not (home / ".config/kaze-linux").is_dir():
+            raise RuntimeError("Unexpected browser profile location")
         subprocess.run(["xdotool", "search", "--onlyvisible", "--pid", str(process.pid)],
                        check=True)
     except Exception:
