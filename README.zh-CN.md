@@ -14,6 +14,8 @@
 
 </div>
 
+**Linux 预览版** · [Ubuntu 24.04 x86_64 本地构建和安装](linux/README.md) · 本分支由社区适配，版本更新需手动构建。
+
 <p align="center"><img src="assets/kaze-zh.webp" width="800" alt="Kaze：agent 在自己的标签页里找机票" /></p>
 
 Kaze 是一个可以天天用的浏览器，里面内置了 agent。你提一个要求，它就在你的标签页旁边、用它自己的

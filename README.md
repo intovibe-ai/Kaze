@@ -14,6 +14,8 @@
 
 </div>
 
+**Linux preview** · [Local build and installation for Ubuntu 24.04 x86_64](linux/README.md#english) · Community-maintained, with manual updates.
+
 <p align="center"><img src="assets/kaze.webp" width="800" alt="Kaze, with the agent finding a flight in a tab of its own" /></p>
 
 Kaze is a browser you use every day that has an agent built in. Ask it for something and it
