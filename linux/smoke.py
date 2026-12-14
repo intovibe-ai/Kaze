@@ -52,8 +52,8 @@ def launch(home, url, goal):
             raise TimeoutError("No JavaScript confirmation from the page")
         if not (home / ".config/kaze-linux").is_dir():
             raise RuntimeError("Unexpected browser profile location")
-        subprocess.run(["xdotool", "search", "--onlyvisible", "--pid", str(process.pid)],
-                       check=True)
+        subprocess.run(["xdotool", "search", "--sync", "--onlyvisible", "--pid",
+                        str(process.pid)], check=True, timeout=20)
     except Exception:
         for log in home.glob(".config/kaze-linux/logs/main.log"):
             print(log.read_text(errors="replace")[-2400:])
