@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+if [ "$1" = configure ] && command -v aa-enabled >/dev/null && aa-enabled -q; then
+    apparmor_parser -r /etc/apparmor.d/kaze-linux
+fi

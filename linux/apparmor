@@ -1,0 +1,7 @@
+abi <abi/4.0>,
+include <tunables/global>
+
+# Allow Chromium's user namespace sandbox for this root-owned executable only.
+profile kaze-linux /opt/kaze-linux/kaze flags=(unconfined) {
+  userns,
+}

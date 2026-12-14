@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Kaze (Linux preview)
+Name[zh_CN]=Kaze（Linux 预览版）
+Exec=/usr/bin/kaze-linux %U
+TryExec=/usr/bin/kaze-linux
+Icon=kaze-linux
+Categories=Network;WebBrowser;
+Terminal=false

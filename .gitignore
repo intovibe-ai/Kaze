@@ -4,3 +4,7 @@
 !.dev.vars.example
 .env*
 !.env.example
+
+# Locally built Linux packages
+*.deb
+__pycache__/
